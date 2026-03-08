@@ -1,0 +1,59 @@
+server:
+  port: 8085
+
+spring:
+  application:
+    name: agent-connector
+
+  profiles:
+    active: ${AWS_REGION:us-east-1}
+
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+
+# Genesys Configuration
+genesys:
+  api:
+    base-url: ${GENESYS_API_URL:https://api.mypurecloud.com}
+    client-id: ${GENESYS_CLIENT_ID:}
+    client-secret: ${GENESYS_CLIENT_SECRET:}
+    region: ${GENESYS_REGION:us-east-1}
+  websocket:
+    endpoint: ${GENESYS_WS_ENDPOINT:wss://streaming.mypurecloud.com}
+    heartbeat-interval: ${GENESYS_HEARTBEAT_INTERVAL:30000}
+  reconnect:
+    max-retries: ${GENESYS_MAX_RETRIES:3}
+    base-delay-ms: ${GENESYS_RECONNECT_BASE_DELAY:1000}
+    max-delay-ms: ${GENESYS_RECONNECT_MAX_DELAY:30000}
+  message:
+    persistence-enabled: ${GENESYS_PERSISTENCE_ENABLED:true}
+    retry-on-failure: ${GENESYS_RETRY_ON_FAILURE:true}
+    max-message-age-hours: ${GENESYS_MAX_MESSAGE_AGE:24}
+  pool:
+    max-size: ${GENESYS_POOL_MAX_SIZE:50}
+    idle-timeout: ${GENESYS_POOL_IDLE_TIMEOUT:300000}
+
+# MongoDB Configuration (for message persistence)
+spring:
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27017/agent_connector}
+      auto-index-creation: true
+
+# Management/Actuator
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when-authorized
+
+# Logging
+logging:
+  level:
+    com.chatplatform: DEBUG

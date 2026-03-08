@@ -1,0 +1,119 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: conversation-service
+
+  profiles:
+    active: ${AWS_REGION:us-east-1}
+
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+
+# AWS Configuration
+aws:
+  region: ${AWS_REGION:us-east-1}
+  sqs:
+    queue-name: ${SQS_QUEUE_NAME:chat-messages}
+    endpoint: ${SQS_ENDPOINT:}
+
+# Bot Configuration
+bot:
+  routing:
+    default-provider: openai
+    fallback-provider: claude
+  providers:
+    openai:
+      endpoint: https://api.openai.com/v1
+      api-key: ${OPENAI_API_KEY:}
+      model: gpt-4o
+      timeout: 30000
+    claude:
+      endpoint: https://api.anthropic.com/v1
+      api-key: ${CLAUDE_API_KEY:}
+      model: claude-3-opus
+      timeout: 30000
+    qwen:
+      endpoint: https://dashscope.aliyuncs.com/api/v1
+      api-key: ${QWEN_API_KEY:}
+      model: qwen-max
+      timeout: 30000
+
+# Agent Connector
+agent:
+  connector:
+    url: ${AGENT_CONNECTOR_URL:http://localhost:8085}
+
+# Config Service
+config:
+  service:
+    url: ${CONFIG_SERVICE_URL:http://localhost:8082}
+
+# Redis Pub/Sub
+redis:
+  pubsub:
+    response-channel: chat:response
+
+# Management/Actuator
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when-authorized
+
+# Logging
+logging:
+  level:
+    com.chatplatform: DEBUG
+
+---
+# China Region Configuration
+spring:
+  config:
+    activate:
+      on-profile: cn-north-1
+
+aws:
+  region: cn-north-1
+
+bot:
+  routing:
+    default-provider: qwen
+    fallback-provider: openai
+
+---
+# US Region Configuration
+spring:
+  config:
+    activate:
+      on-profile: us-east-1
+
+aws:
+  region: us-east-1
+
+bot:
+  routing:
+    default-provider: openai
+    fallback-provider: claude
+
+---
+# EU Region Configuration
+spring:
+  config:
+    activate:
+      on-profile: eu-west-1
+
+aws:
+  region: eu-west-1
+
+bot:
+  routing:
+    default-provider: claude
+    fallback-provider: openai

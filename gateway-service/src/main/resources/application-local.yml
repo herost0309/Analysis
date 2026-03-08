@@ -1,0 +1,22 @@
+# Local Development Configuration for Gateway Service
+spring:
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+
+websocket:
+  allowed-origins: "*"
+
+auth:
+  service:
+    url: ${AUTH_SERVICE_URL:http://localhost:8081}
+
+aws:
+  sqs:
+    chat-queue: chat-messages
+    endpoint: ${AWS_SQS_ENDPOINT:http://localhost:4566}
+
+logging:
+  level:
+    com.chatplatform: DEBUG

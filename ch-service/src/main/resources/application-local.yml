@@ -1,0 +1,19 @@
+# Local Development Configuration for CH Service
+spring:
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27017/chat_history}
+      auto-index-creation: true
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+
+encryption:
+  enabled: false
+
+data-warehouse:
+  endpoint: ${DATA_WAREHOUSE_URL:http://localhost:8086}
+
+logging:
+  level:
+    com.chatplatform: DEBUG

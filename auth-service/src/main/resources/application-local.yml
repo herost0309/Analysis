@@ -1,0 +1,27 @@
+# Local Development Configuration for Auth Service
+server:
+  port: 8081
+
+spring:
+  application:
+    name: auth-service
+  profiles:
+    active: local
+
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+
+jwt:
+  secret: ${JWT_SECRET:local-development-jwt-secret-key-must-be-at-least-256-bits-long}
+  access-token-expiration: 3600
+  refresh-token-expiration: 604800
+
+aws:
+  region: ${AWS_REGION:us-east-1}
+
+logging:
+  level:
+    com.chatplatform: DEBUG
+    org.springframework.security: DEBUG

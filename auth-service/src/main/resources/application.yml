@@ -1,0 +1,83 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: auth-service
+
+  # Active profile based on region
+  profiles:
+    active: ${AWS_REGION:us-east-1}
+
+  # Redis Configuration
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      timeout: 5000ms
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle: 8
+          min-idle: 2
+
+# JWT Configuration
+jwt:
+  secret: ${JWT_SECRET:your-256-bit-secret-key-for-jwt-signing-must-be-long-enough}
+  access-token-expiration: 3600    # 1 hour
+  refresh-token-expiration: 604800 # 7 days
+  issuer: chat-platform
+
+# AWS Configuration
+aws:
+  region: ${AWS_REGION:us-east-1}
+  parameter-store:
+    enabled: true
+    prefix: /chat-platform/${spring.profiles.active}
+
+# Management/Actuator
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when-authorized
+
+# Logging
+logging:
+  level:
+    com.chatplatform: DEBUG
+    org.springframework.security: INFO
+
+---
+# China Region Configuration
+spring:
+  config:
+    activate:
+      on-profile: cn-north-1
+
+aws:
+  region: cn-north-1
+
+---
+# US Region Configuration
+spring:
+  config:
+    activate:
+      on-profile: us-east-1
+
+aws:
+  region: us-east-1
+
+---
+# EU Region Configuration
+spring:
+  config:
+    activate:
+      on-profile: eu-west-1
+
+aws:
+  region: eu-west-1

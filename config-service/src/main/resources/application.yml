@@ -1,0 +1,133 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: config-service
+
+  profiles:
+    active: ${AWS_REGION:us-east-1}
+
+  # MongoDB Configuration
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27017/chat_config}
+      auto-index-creation: true
+
+    # Redis Configuration
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      timeout: 5000ms
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle: 8
+          min-idle: 2
+
+# AWS Configuration
+aws:
+  region: ${AWS_REGION:us-east-1}
+  parameter-store:
+    enabled: true
+    prefix: /chat-platform/${spring.profiles.active}
+
+# Regional Configuration
+region:
+  code: ${AWS_REGION:us-east-1}
+  compliance: standard
+  data-residency:
+    strict: false
+    retention-days: 90
+    allowed-regions:
+      - us-east-1
+      - us-west-2
+  bot:
+    default-provider: openai
+    fallback-provider: claude
+    providers:
+      openai:
+        endpoint: https://api.openai.com/v1
+        model: gpt-4o
+      claude:
+        endpoint: https://api.anthropic.com/v1
+        model: claude-3-opus
+
+# Management/Actuator
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when-authorized
+
+# Logging
+logging:
+  level:
+    com.chatplatform: DEBUG
+
+---
+# China Region Configuration
+spring:
+  config:
+    activate:
+      on-profile: cn-north-1
+
+aws:
+  region: cn-north-1
+
+region:
+  code: cn-north-1
+  compliance: china
+  data-residency:
+    strict: true
+    retention-days: 180
+    allowed-regions:
+      - cn-north-1
+  bot:
+    default-provider: qwen
+    fallback-provider: wenxin
+    providers:
+      qwen:
+        endpoint: https://dashscope.aliyuncs.com/api/v1
+        model: qwen-max
+      wenxin:
+        endpoint: https://aip.baidubce.com
+        model: ernie-4.0
+
+---
+# US Region Configuration
+spring:
+  config:
+    activate:
+      on-profile: us-east-1
+
+aws:
+  region: us-east-1
+
+region:
+  code: us-east-1
+  compliance: soc2
+  data-residency:
+    strict: false
+    retention-days: 90
+
+---
+# EU Region Configuration
+spring:
+  config:
+    activate:
+      on-profile: eu-west-1
+
+aws:
+  region: eu-west-1
+
+region:
+  code: eu-west-1
+  compliance: gdpr
+  data-residency:
+    strict: true
+    retention-days: 30

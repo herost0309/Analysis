@@ -1,0 +1,57 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: gateway-service
+
+  profiles:
+    active: ${AWS_REGION:us-east-1}
+
+  # Redis Configuration
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      timeout: 5000ms
+      lettuce:
+        pool:
+          max-active: 16
+          max-idle: 8
+          min-idle: 4
+
+# WebSocket Configuration
+websocket:
+  endpoint: /ws
+  allowed-origins: ${ALLOWED_ORIGINS:*}
+  heartbeat:
+    server-interval: 10000
+    client-interval: 10000
+
+# Auth Service
+auth:
+  service:
+    url: ${AUTH_SERVICE_URL:http://localhost:8081}
+
+# AWS SQS Configuration
+aws:
+  region: ${AWS_REGION:us-east-1}
+  sqs:
+    chat-queue: ${SQS_CHAT_QUEUE:chat-messages}
+    endpoint: ${AWS_SQS_ENDPOINT:}
+
+# Management/Actuator
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when-authorized
+
+# Logging
+logging:
+  level:
+    com.chatplatform: DEBUG

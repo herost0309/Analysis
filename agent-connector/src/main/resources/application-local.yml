@@ -1,0 +1,16 @@
+# Local Development Configuration for Agent Connector
+spring:
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+
+genesys:
+  api:
+    base-url: ${GENESYS_API_URL:https://api.mypurecloud.com}
+  websocket:
+    endpoint: ${GENESYS_WS_ENDPOINT:wss://streaming.mypurecloud.com}
+
+logging:
+  level:
+    com.chatplatform: DEBUG

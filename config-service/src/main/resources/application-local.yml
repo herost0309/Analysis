@@ -1,0 +1,9 @@
+# Local Development Configuration for Config Service
+spring:
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://admin:admin123@localhost:27017/chat_config?authSource=admin}
+
+logging:
+  level:
+    com.chatplatform: DEBUG

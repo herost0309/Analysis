@@ -1,0 +1,60 @@
+# Local Development Configuration for Conversation Service
+spring:
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+
+aws:
+  region: us-east-1
+  sqs:
+    queue-name: chat-messages
+    endpoint: ${AWS_SQS_ENDPOINT:http://localhost:4566}
+
+config:
+  service:
+    url: ${CONFIG_SERVICE_URL:http://localhost:8082}
+
+auth:
+  service:
+    url: ${AUTH_SERVICE_URL:http://localhost:8081}
+
+agent:
+  connector:
+    url: ${AGENT_CONNECTOR_URL:http://localhost:8085}
+
+redis:
+  pubsub:
+    response-channel: chat:response
+
+bot:
+  routing:
+    default-provider: openai
+    fallback-provider: mock
+  providers:
+    openai:
+      endpoint: https://api.openai.com/v1
+      api-key: ${OPENAI_API_KEY:}
+      model: gpt-4o
+      timeout: 30000
+    mock:
+      endpoint: http://localhost:8080
+      model: mock-model
+      timeout: 5000
+
+# Mock Bot Provider for local testing
+bot:
+  providers:
+    mock:
+      endpoint: http://conversation-service:8080
+      model: mock
+
+logging:
+  level:
+    com.chatplatform: DEBUG
+    org.springframework: INFO
+
+# Enable mock bot by default
+bot:
+  mock:
+    enabled: true
